@@ -82,20 +82,22 @@ button {
 }
 
 .brand-logo {
-    width: 100px;
-    height: 100px;
+    width: 76px;
+    height: 56px;
+    max-width: 100%;
     object-fit: contain;
     display: block;
     flex-shrink: 0;
-    border-radius: 8px;
+    border-radius: 0;
 }
 
-.footer .brand-logo {
+.brand-footer .brand-logo {
     background: transparent;
     padding: 0;
     border: none;
     box-shadow: none;
     object-fit: contain;
+    border-radius: 0;
 }
 
 .brand-name {
@@ -276,6 +278,49 @@ button {
     margin-top: 9px;
 }
 
+.image-placeholder > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image,
+.intro-image,
+.favorite-photo,
+.gallery-item {
+    background: var(--paper);
+    border: 0;
+}
+
+.gallery-item > img {
+    object-fit: contain;
+}
+
+.gallery-large > img {
+    object-fit: cover;
+}
+
+.hero-image > small,
+.intro-image > small,
+.favorite-photo > small,
+.gallery-item > small {
+    position: absolute;
+    z-index: 1;
+    left: 14px;
+    bottom: 14px;
+    margin: 0;
+    padding: 7px 9px;
+    border-radius: 3px;
+    background: rgba(33, 29, 26, 0.78);
+    color: white;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
 /* HERO */
 
 .hero {
@@ -383,8 +428,11 @@ button {
 }
 
 .hero-image {
-    height: 420px;
-    border-radius: 48% 48% 8px 8px;
+    width: min(100%, 336px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    border-radius: 20px;
 }
 
 .hero-sticker {
@@ -464,8 +512,11 @@ button {
 }
 
 .intro-image {
-    height: 440px;
-    border-radius: 5px;
+    width: min(100%, 352px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    border-radius: 16px;
 }
 
 .intro-number {
@@ -631,15 +682,11 @@ button {
 }
 
 .favorite-photo {
-    height: 390px;
-    background: repeating-linear-gradient(
-        135deg,
-        #8b2528 0,
-        #8b2528 12px,
-        #962c2f 12px,
-        #962c2f 24px
-    );
-    border-color: #d88d6a;
+    width: min(100%, 420px);
+    height: auto;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    border-radius: 20px;
 }
 
 .favorite-photo > span {
@@ -680,6 +727,7 @@ button {
 
 .gallery-item {
     height: 230px;
+    border-radius: 14px;
 }
 
 .gallery-large {
@@ -748,13 +796,15 @@ button {
 
 .map-placeholder {
     height: 390px;
-    background: repeating-linear-gradient(
-        45deg,
-        #e8e2d6 0,
-        #e8e2d6 18px,
-        #e2dbce 18px,
-        #e2dbce 36px
-    );
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.map-placeholder iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .map-pin {
@@ -814,10 +864,6 @@ button {
     justify-content: space-between;
     gap: 35px;
     padding-bottom: 38px;
-}
-
-.brand-footer .brand-logo {
-    background: var(--orange);
 }
 
 .brand-footer .brand-name {
@@ -999,7 +1045,7 @@ button {
     }
 
     .hero h1 {
-        font-size: 60px;
+        font-size: clamp(44px, 10vw, 60px);
     }
 
     .hero-visual {
@@ -1007,7 +1053,7 @@ button {
     }
 
     .hero-image {
-        height: 330px;
+        width: min(100%, 264px);
     }
 
     .hero-sticker {
@@ -1030,7 +1076,7 @@ button {
     }
 
     .intro-image {
-        height: 330px;
+        width: min(100%, 264px);
     }
 
     .intro-copy {
@@ -1059,10 +1105,6 @@ button {
         gap: 35px;
     }
 
-    .favorite-photo {
-        height: 300px;
-    }
-
     .gallery-grid {
         grid-template-columns: 1fr 1fr;
         gap: 12px;
@@ -1079,7 +1121,7 @@ button {
     }
 
     .map-placeholder {
-        height: 300px;
+        height: 320px;
     }
 
     .footer-main {
@@ -1111,7 +1153,7 @@ button {
     }
 
     .hero h1 {
-        font-size: 52px;
+        font-size: 44px;
     }
 
     .hero-actions {
@@ -1163,35 +1205,4 @@ button {
         opacity: 1;
         transform: none;
     }
-}
-
-/* Perbaikan logo footer */
-.footer .brand-footer {
-    background: transparent !important;
-}
-
-.footer .brand-footer .brand-logo {
-    background: transparent !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0;
-    object-fit: contain;
-}
-
-
-/* GOOGLE MAPS */
-.map-placeholder {
-    overflow: hidden;
-    border-radius: 16px;
-    min-height: 400px;
-    position: relative;
-}
-
-.map-placeholder iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-    border: 0;
 }

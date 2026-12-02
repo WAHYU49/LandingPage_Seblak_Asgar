@@ -47,6 +47,11 @@ if (menuToggle && navLinks) {
                 "false"
             );
 
+            menuToggle.setAttribute(
+                "aria-label",
+                "Buka navigasi"
+            );
+
         });
 
     });
